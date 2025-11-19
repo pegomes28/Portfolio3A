@@ -1,0 +1,65 @@
+
+{
+  "name": "teachers",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["name", "type", "subject", "created_at"],
+        "properties": {
+          "name": {
+            "bsonType": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Nome do teacher"
+          },
+          "type": {
+            "bsonType": "string",
+            "enum": ["Aluno", "Professor"],
+            "description": "Instituição"
+          },
+          "subject": {
+            "bsonType": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Matéria/Disciplina"
+          },
+          "photo_url": {
+            "bsonType": "string",
+            "description": "URL da foto do teacher"
+          },
+          "bio": {
+            "bsonType": "string",
+            "maxLength": 500,
+            "description": "Biografia do teacher"
+          },
+          "email": {
+            "bsonType": "string",
+            "description": "Email de contato"
+          },
+          "linkedin": {
+            "bsonType": "string",
+            "description": "URL do LinkedIn"
+          },
+          "active": {
+            "bsonType": "bool",
+            "description": "Professor ativo"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação"
+          },
+          "updated_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

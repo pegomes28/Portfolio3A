@@ -1,0 +1,89 @@
+
+{
+  "name": "projects",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["title", "description", "student_name", "technologies", "project_type", "created_at"],
+        "properties": {
+          "title": {
+            "bsonType": "string",
+            "minLength": 3,
+            "maxLength": 100,
+            "description": "Título do projeto"
+          },
+          "description": {
+            "bsonType": "string",
+            "minLength": 10,
+            "maxLength": 1000,
+            "description": "Descrição detalhada do projeto"
+          },
+          "student_name": {
+            "bsonType": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Nome do aluno responsável"
+          },
+          "student_id": {
+            "bsonType": "string",
+            "description": "ID do aluno (quando logado)"
+          },
+          "technologies": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            },
+            "description": "Tecnologias utilizadas"
+          },
+          "project_type": {
+            "bsonType": "string",
+            "enum": ["frontend", "backend", "mobile", "iot", "database", "fullstack"],
+            "description": "Tipo do projeto"
+          },
+          "video_url": {
+            "bsonType": "string",
+            "description": "URL do vídeo do projeto"
+          },
+          "image_urls": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            },
+            "description": "URLs das imagens do projeto"
+          },
+          "github_url": {
+            "bsonType": "string",
+            "description": "URL do repositório GitHub"
+          },
+          "demo_url": {
+            "bsonType": "string",
+            "description": "URL da demonstração online"
+          },
+          "featured": {
+            "bsonType": "bool",
+            "description": "Projeto em destaque"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["draft", "published", "archived"],
+            "description": "Status do projeto"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação"
+          },
+          "updated_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

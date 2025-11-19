@@ -1,0 +1,68 @@
+
+{
+  "name": "gallery",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["title", "image_url", "event_type", "created_at"],
+        "properties": {
+          "title": {
+            "bsonType": "string",
+            "minLength": 3,
+            "maxLength": 100,
+            "description": "Título da foto"
+          },
+          "description": {
+            "bsonType": "string",
+            "maxLength": 500,
+            "description": "Descrição da foto"
+          },
+          "image_url": {
+            "bsonType": "string",
+            "description": "URL da imagem"
+          },
+          "event_type": {
+            "bsonType": "string",
+            "enum": ["aula", "evento", "formatura", "visita", "projeto", "social"],
+            "description": "Tipo de evento"
+          },
+          "event_date": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data do evento"
+          },
+          "location": {
+            "bsonType": "string",
+            "maxLength": 200,
+            "description": "Local do evento"
+          },
+          "photographer": {
+            "bsonType": "string",
+            "maxLength": 100,
+            "description": "Nome do fotógrafo"
+          },
+          "featured": {
+            "bsonType": "bool",
+            "description": "Foto em destaque"
+          },
+          "tags": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            },
+            "description": "Tags da foto"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de upload"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

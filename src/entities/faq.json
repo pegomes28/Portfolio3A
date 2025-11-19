@@ -1,0 +1,79 @@
+
+{
+  "name": "faq",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["question", "category", "author_name", "created_at"],
+        "properties": {
+          "question": {
+            "bsonType": "string",
+            "minLength": 10,
+            "maxLength": 500,
+            "description": "Pergunta"
+          },
+          "answer": {
+            "bsonType": "string",
+            "maxLength": 2000,
+            "description": "Resposta"
+          },
+          "category": {
+            "bsonType": "string",
+            "enum": ["technical", "academic", "career", "general"],
+            "description": "Categoria da pergunta"
+          },
+          "author_name": {
+            "bsonType": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Nome do autor da pergunta"
+          },
+          "author_id": {
+            "bsonType": "string",
+            "description": "ID do autor (quando logado)"
+          },
+          "answerer_name": {
+            "bsonType": "string",
+            "maxLength": 100,
+            "description": "Nome de quem respondeu"
+          },
+          "answerer_id": {
+            "bsonType": "string",
+            "description": "ID de quem respondeu"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["pending", "answered", "closed"],
+            "description": "Status da pergunta"
+          },
+          "votes": {
+            "bsonType": "int",
+            "minimum": 0,
+            "description": "Número de votos positivos"
+          },
+          "tags": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            },
+            "description": "Tags relacionadas"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação"
+          },
+          "answered_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data da resposta"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
